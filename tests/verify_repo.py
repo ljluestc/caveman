@@ -139,6 +139,22 @@ def verify_powershell_static() -> None:
     ensure("[CAVEMAN" in statusline_text, "caveman-statusline.ps1 missing badge output")
 
     print("Windows install path statically wired")
+def verify_copilot_install_docs() -> None:
+    section("Copilot Install Docs")
+    readme = (ROOT / "README.md").read_text()
+    ensure(
+        "npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman --scope project -y" in readme,
+        "README missing hardened Copilot install command with --scope project",
+    )
+    ensure(
+        "Cannot read properties of undefined (reading 'projectDir')" in readme,
+        "README missing projectDir troubleshooting note",
+    )
+    ensure(
+        "npx clear-npx-cache" in readme,
+        "README missing stale npx cache recovery step for Copilot install",
+    )
+    print("Copilot install docs include projectDir workaround")
 
 
 def load_compress_modules():
@@ -322,6 +338,7 @@ def main() -> int:
         verify_synced_files,
         verify_manifests_and_syntax,
         verify_powershell_static,
+        verify_copilot_install_docs,
         verify_compress_fixtures,
         verify_compress_cli,
         verify_hook_install_flow,

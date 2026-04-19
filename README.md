@@ -138,7 +138,7 @@ Pick your agent. One command. Done.
 | **Gemini CLI** | `gemini extensions install https://github.com/JuliusBrussee/caveman` |
 | **Cursor** | `npx skills add JuliusBrussee/caveman -a cursor` |
 | **Windsurf** | `npx skills add JuliusBrussee/caveman -a windsurf` |
-| **Copilot** | `npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman -y` |
+| **Copilot** | `npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman --scope project -y` |
 | **Cline** | `npx skills add JuliusBrussee/caveman -a cline` |
 | **Any other** | `npx skills add JuliusBrussee/caveman` |
 
@@ -246,16 +246,18 @@ Auto-activates via `GEMINI.md` context file. Also ships custom Gemini commands:
 | Cursor | `npx skills add JuliusBrussee/caveman -a cursor` | `.cursor/rules/caveman.mdc` | Y | Cursor rules |
 | Windsurf | `npx skills add JuliusBrussee/caveman -a windsurf` | `.windsurf/rules/caveman.md` | Y | Windsurf rules |
 | Cline | `npx skills add JuliusBrussee/caveman -a cline` | `.clinerules/caveman.md` | — | Cline rules or system prompt |
-| Copilot | `npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman -y` | `.github/copilot-instructions.md` + `AGENTS.md` | — | Copilot custom instructions |
+| Copilot | `npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman --scope project -y` | `.github/copilot-instructions.md` + `AGENTS.md` | — | Copilot custom instructions |
 
 Uninstall: `npx skills remove caveman`
 
 Copilot works with Chat, Edits, and Coding Agent.
 
-If you hit `Cannot read properties of undefined (reading 'projectDir')`, you are likely on a stale cached `skills` CLI path. Use the explicit latest command above, or run:
+If you hit `Cannot read properties of undefined (reading 'projectDir')`, run from your project root and force latest CLI:
 
 ```bash
-npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman -y
+cd /path/to/your/project
+npx clear-npx-cache
+npx skills@latest add JuliusBrussee/caveman -a github-copilot --skill caveman --scope project -y
 ```
 
 </details>
